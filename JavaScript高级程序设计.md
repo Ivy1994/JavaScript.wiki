@@ -98,18 +98,73 @@
 
 ## 5.2 RegExp
 1. ECMAScript 通过 RegExp 类型支持正则表达式
-    ```
-    let expression = /pattern/flags // pattern 模式， flags 标记
 
-    ```
-2. 标记（flags） 类型
-    > * g
-    > * i
-    > * m
-    > * y
-    > * u
-    > * s
+2. 创建方式
 
+   > * 字面量形式定义： let expression = /pattern/flags （pattern 模式， flags 标记）
+   > * 构造函数：接收 2 个参数 pattern 和 flags 都是字符串形式，模式参数中的所有元字符都要进行二次转义
+   >
+   > > ```
+   > > let pattern2 = new RegExp("[bc]at", "i")
+   > > ```
+   >
+   > hjshdsjhd
 
+3. 标记（flags） 类型
+
+   > * g 全局模式
+   > * i 不区分大小写
+   > * m 多行模式，查到一行文本末尾时继续查找
+   > * y 粘附模式，只查找从lastIndex开始及之后的字符串
+   > * u unicode 模式
+   > * s doAll 模式 表示元字符.匹配任何字符
+
+4. 正则中的元字符： ( [ { \ ^ $ | } ]  ) ? * + .
+
+5. RegExp 实例属性
+
+   > * global: 布尔值
+   > * ignoreCase： 布尔值
+   > * unicode： 布尔值
+   > * sticky：布尔值
+   > * lastIndex： 整数，表示源字符串中下一次搜索的开始位置，始终从 0 开始
+   > * multiline： 布尔值
+   > * doAll：布尔值
+   > * source： 正则表达式的字面量字符串，没有开头和结尾的斜杠（/）
+   > * flags : 正则表达式的标记字符串
+
+6. RegExp 实例方法
+    
+    1. exec() 
+    >    > * exec(text): 参数为应用模式的字符串，用于配合捕获组使用
+    >    > * exec() 返回的为 Array 实例，但包含两个额外的属性 index 和input
+    >    > * index 是字符串中匹配模式的起始位置
+    >    > * input 是要查找的字符串
+    2. test()
+    >   > * 接收一个字符串参数，如果输入的字符串与模式匹配则返回true,否则返回false
+    >   > * 只是测试模式是否匹配
+
+## 5.3 原始值包装类型
+> 引用类型和原始值包装类型的区别在于对象的生命周期：
+>
+> 通过 new 实例化引用类型得到的实例会在离开作用域时被销毁。
+>
+> 自动创建的原始值包装对象只存在于访问他的那行代码执行期间
+
+> Object 构造函数作为一个工厂方法，能够根据传入值的类型返回响应原始值包装类型的实例
+
+1. Boolean
+    > 理解原始布尔值和 Boolean 对象之间的区别非常重要，但是强烈建议不要使用后者
+    > new Boolean(false) 类型为 object,
+    > ```
+    > let falseObject = new Boolean(false);
+    > let result = falseObject && true;
+    > console.log(result); // true
+    >```
+2. Number
+    > 创建
+    > 继承的方法
+    > 数值格式化为字符串的方法
+3. String
 
 
