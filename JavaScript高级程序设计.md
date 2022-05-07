@@ -162,9 +162,27 @@
     > console.log(result); // true
     >```
 2. Number
-    > 创建
-    > 继承的方法
+    > 创建： 构造函数创建
+    >
+    > 继承的方法： valueOf() toString(), toLocaleString() 格式化千分位符
+    >
     > 数值格式化为字符串的方法
-3. String
+    > > * toFixed(): 四舍五入， 参数为保留的小数点位数
+    > > * toExponential(): 返回科学记数法，参数为结果中小数的位数
+    > > * toPrecision(): 根据情况返回最合理的输出，参数表示结果中数字的总位数
+    >
+    > isInteger(): 用于辨别一个数值是否存为整数
+    > 
+    > isSafeInteger(): Number.MIN_SAFE_INTEGER( -2 ^ 53 + 1 ) - Number.MAX_SAFE_INTEFER (2 ^ 53 - 1)   
 
+3. String
+    > 创建
+    > 
+    > 继承的方法： valueOf() toLocaleString() toString
+    >
+    > length 属性
+    > 解析和操作字符串的方法
+    > * charAt(): 返回给定索引位置的字符
+    > * charCodeAt():  返回指定码元的字符编码
+    > * fromCharCode(): 
 
