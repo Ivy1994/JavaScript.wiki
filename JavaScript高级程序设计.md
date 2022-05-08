@@ -216,9 +216,59 @@
         > * indexOf(searchString, position): 从前向后
         > * lastIndexOf(searchString, position)： 从后向前
     4. 字符串包含方法
-        > * startsWith()
-        > * endsWith()
-        > * includes()
+        > * startsWith(): 检查开始于索引 0 的匹配项, 第二参数表示开始检索的位置
+        > * endsWith()： 检查开始于所以 string.length-sunbstring.length，, 第二参数可以理解为原始字符串就是这么长。
+        > * includes()： 第二参数表示开始检索的位置，
+    5. trim() : 会创建一个副本，删除前后所有的空格。trimLeft() trimRight()
+    6. repeat(): 接收一个整数参数， 表示要将字符串重复多少次
+    5. padStart() 和 padEnd()：填充字符串，第一个参数是长度，第二个参数是可选的填充字符串默认是空格
+    8. 字符串的迭代与解构
+        > 字符串原型上暴露一个@@iterator 方法，表示可以迭代字符串的每个字符。
+            
+                let message = "abcdef";
+                for (const c of message) {
+                console.log(c)
+                //a
+                //b
+                //...
+            }
+        > 解构操作符
+    
+            let message = "abcdef";
+            conole.log([...message]) //[a,b,c,d,e,f]
+    9. 字符串大小写转换
+        > * toLowerCase()
+        > * toUpperCase()
+        > * toLocaleLowerCase()
+        > * toLocaleUpperCase()
+    10. 字符串模式的匹配方法
+        > match() <br>
+        > 接收一个参数，可以是正则表达式字符串，也可以是一个 RegExp 对象<br>
+        > 相当于 RegExp 的 exec() 方法
+
+        > search() <br>
+        > 参数是正则表达式字符串或 RegExp 对象<br>
+        > 返回模式第一个匹配的索引，没有匹配上返回 -1
+
+        > replace()
+        > 第一个参数是字符串或 RegExp 对象， 第二个参数可以是一个字符串或者函数<br>
+        > 匹配所有第一个参数必须为正则表达式并且带全局标记
+        > 第二个参数是字符串的情况，有几个特殊的字符序列
+        >    > * $&: 匹配整个模式的子字符串
+        >    > * $': 匹配的子字符串之前的字符串
+        >    > * $`: 匹配的子字符串之后的字符串
+        >    > * $n: 匹配第 n 个捕获组的字符串，其中 n 是 0~9
+        >    > * $nn: 匹配第 nn 个捕获组字符串，其中 nn 是 01~99
+
+        > split():<br> 
+        > 根据传入的分隔符将字符串拆分成数组<br>
+        > 分隔符可以使字符串，也可以是 RegExp 对象
+    11. localeCompare() 比较字符串
+## 5.4 单体内置对象
+1. Global
+2. Math()
+        
+
 
 
 
