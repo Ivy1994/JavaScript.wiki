@@ -266,7 +266,79 @@
     11. localeCompare() 比较字符串
 ## 5.4 单体内置对象
 1. Global
+    > 在全局作用域中定义的变量和函数都会变成 Global 的属性和方法
+    > * URI 编码方法: 用于编码统一资源符（URI）
+    >   > encodeURI(): 不会编码属于 URI 组件的特殊字符，比如冒号斜杠问号井号 <br> 
+    >   > endodeURIComponent(): 会编码他发现的所有非标准字符串 <br>
+    >   > decodeURI()   <br>
+    >   > decodeURIComponent() <br>
+    > * eval()
+    >   > 一个完整的ECMA解释器，接收一个参数即要执行的 ECMAScript 字符串    
+
+    >Global 对象属性
+    > > * undefined
+    > > * NaN
+    > > * Infinity
+    > > * Object
+    > > * Array
+    > > * Function
+    > > * Boolean
+    > > * Number
+    > > * String
+    > > * Date
+    > > * RegExp
+    > > * Symbol
+    > > * Symbol
+    > > * Error
+    > > * EvalError
+    > > * RangeError
+    > > * ReferenceError
+    > > * SyntaxError
+    > > * TypeError
+    > > * URIError
+
+    > window 对象
+    >   > widow 对象实现为 Global 对象的代理
+    >   > 因此所有全局作用域中的声明和函数都变成 window 的属性
+
 2. Math()
+> Math 对象属性
+>
+> min() 和 max() 方法
+>   ```
+>    let min = Math.min(3, 54, 32, 16)
+>    let max = Math.max(3, 54, 32, 16)
+> ```
+> 舍入方法
+> > * Math.celi(): 向上舍入为最接近的整数
+> > * Math.floor(): 向下舍入最为接近的整数
+> > * Math.round(): 四舍五入整数
+> > * Math.fround(): 返回最接近的单精度（32位）浮点值表示
+>
+> random(): 0 - 1的随机数，不包含1
+> * Math.abs(x): 绝对值
+> * Math.exp(x)：Math.E x 次幂
+> * Math.expm1(x)： Math.exp(x) - 1
+> * Math.log(x)：x 的自然对数
+> * Math.log1p(x)： 1 + Math.log(x)
+> * Math.power(x, power): x 的 power 次幂
+> * Math.hypot(...nums): 返回 nums 中每个数的平方和的平方根
+> * Math.clz32(x): 返回 32位整数 x 的前置零的数量
+> * Math.sign(x): 返回表示 x 符号的 1 0 -0 -1
+> * Math.trunc(x): 返回 x 的整数部分
+> * Math.sqrt(x): x 平方根
+> * Math.cbrt(x): x 立方根
+> * Math.acos(x): x 的反余弦
+> * Math.acosh(x): x 的反双曲余弦
+> * Math.asin(x): x 的反正弦
+> * Math.asinh(x): x 的的反双曲正弦
+> * Math.atan(x): x 的反正切
+> * Math.atanh(x): x 的反双曲正切
+> * Math.atanh2(y, x): y/x 的反反正切
+> * Math.cos(x): x 的余弦
+> * Math.sin(x): x 的正弦
+> * Math.tan(x): x 的正切
+
         
 
 
