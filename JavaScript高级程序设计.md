@@ -330,7 +330,7 @@
 > * Math.cbrt(x): x 立方根
 > * Math.acos(x): x 的反余弦
 > * Math.acosh(x): x 的反双曲余弦
-> * Math.asin(x): x 的反正弦
+> * Math.asin(x): x 的反双曲余弦
 > * Math.asinh(x): x 的的反双曲正弦
 > * Math.atan(x): x 的反正切
 > * Math.atanh(x): x 的反双曲正切
@@ -338,6 +338,27 @@
 > * Math.cos(x): x 的余弦
 > * Math.sin(x): x 的正弦
 > * Math.tan(x): x 的正切
+**********************
+# 6. 集合引用类型
+* 对象
+* 数组与定型数组（typed Array）
+* Map，WeakMap，Set，WeakSet 类型
+
+## 6.1 Object
+1. 创建方式
+    > * new 操作符 + Object 构造函数
+    > * 对象字面量表示法
+    ```javascript
+    let person = new Object()
+    person.name = "zhangsan"
+
+    let person = {
+        name: "zhangsan",
+        age: 18
+    }
+    ```
+## 6.2 Array
+
 
         
 
