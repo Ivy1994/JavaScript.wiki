@@ -358,8 +358,41 @@
     }
     ```
 ## 6.2 Array
-
-
+1. 创建 Array 对象
+> * 使用构造函数创建
+```js
+let array = new Array(3)//创建长度为 3 的数组
+let array = new Array("red")//["red"]
+```
+> * 数组字面量
+```js
+let array = []
+```
+2. Array.from()
+> * 第一个参数为类数组对象即任何可迭代的结构,或者有一个length属性和可索引元素的结构
+> * 第二个参数为可选的映射函数参数，第三个参数为可选的指定映射函数中 this 的值
+> * 用途
+> > 1. 将字符串拆分为单字符数组
+> > 1. 将映射和集合转换为一个新数组
+> > 1. 对现有数组执行浅复制
+> > 1. 可以使用任何可迭代对象
+> > 1. arguements 对象可以被轻松的转换为数组
+> > 1. arguements 对象可以被轻松的转换为数组
+3. Array.of()： 把一组参数转换为数组
+4. 数组空位： undefined 占位
+5. 数组索引：
+> * 通过修改 length 属性，可以从数组末尾删除或者添加元素
+> * 通过修改 length 属性，可以从数组末尾删除或者添加元素
+6. 检测数组
+> * instanceof 关键字
+> ```js
+> if (value instance Array) {}
+>```
+> * Array.isArray()
+7. 迭代器方法
+> * keys()
+> * values()
+> * entries()
         
 
 
