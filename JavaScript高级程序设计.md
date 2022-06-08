@@ -1,4 +1,5 @@
 # 5.基本引用类型
+
 * 理解对象
 * 基本 JavaScript 数据类型
 * 原始值与原始值包装对象
@@ -21,40 +22,46 @@
 5. Date.parse()
     > 支持的日期格式
     >  
-    >  * month/date/year (05/20/2022) 
+    >  * month/date/year (05/20/2022)
     >  * month_name date, year (May 20, 2022)
-    >  * day_of_week month_name date year hours:minutes:seconds time_zone (Tue May 20 2022 11:41:12 GMT-0700) 
+    >  * day_of_week month_name date year hours:minutes:seconds time_zone (Tue May 20 2022 11:41:12 GMT-0700)
     > * ISO 8601 扩展格式 YYYY-MM-DDTHH:mm:ss (ES5)  
+    >
 6. Date.UTC()
     > 参数格式
     >
     > Date.UTC(year, month, date, hours, minutes, seconds, milliseconds)
     >
     > month: 月份 0 开始，0 -11
-    > 
+    >
     > 年和月份是必须的，日默认 1，其他值默认 0
+
     ```
     * Date.parse 和 Date.UTC 都可以被 Date 构造函数隐式调用，但有一个区别，引用调用 Date.UTC 返回的是本地时间
     ```
+
 7. Date.now() 返回执行时的毫秒数
 
 8. 继承的方法
+    >
     > * toString() : 返回对应的字符串
     > * toLocaleString(): 返回格式 '2019/1/1 00:00:00'
     > * valueOf(): 返回时间戳
 
-
 9. 日期格式化方法
+    >
     > * toDateString(): 'Tue Jan 01 2019'
     > * toTimetring(): "00:00:00 GMT+0800(中国标准时间)"
     > * toLocaleDateString(): '2019/1/1'
     > * toLocaleTimeString(): "00:00:00"
     > * toUTCString(): 'Mon, 31 Dec 2018 16:00:00 GMT'
+    >
     ```
     * 这些格式化方法的输出与 toLocaleString() 和 toString() 一样，会因浏览器而异。所以不能用于在用户界面上一致的展示数据
     ```
 
 10. 时间/日期组件方法
+    >
     > * getFullYear(): 返回 4 位年数
     > * getUTCFullYear(): 返回 UTC 日期的 4 位年数
     > * setFullYear(year): year 是四位数字，返回时间戳
@@ -74,7 +81,7 @@
     > * getUTCHours()
     > * setHours()
     > * setUTCHours()
-    > 
+    >
     > * getMinutes()
     > * getUTCMinutes()
     > * setMinutes()
@@ -97,6 +104,7 @@
     > * getTimezoneOffset()
 
 ## 5.2 RegExp
+
 1. ECMAScript 通过 RegExp 类型支持正则表达式
 
 2. 创建方式
@@ -134,17 +142,21 @@
    > * flags : 正则表达式的标记字符串
 
 6. RegExp 实例方法
-    
-    1. exec() 
-    >    > * exec(text): 参数为应用模式的字符串，用于配合捕获组使用
-    >    > * exec() 返回的为 Array 实例，但包含两个额外的属性 index 和input
-    >    > * index 是字符串中匹配模式的起始位置
-    >    > * input 是要查找的字符串
+
+    1. exec()
+    >    >
+    > > * exec(text): 参数为应用模式的字符串，用于配合捕获组使用
+    > > * exec() 返回的为 Array 实例，但包含两个额外的属性 index 和input
+    > > * index 是字符串中匹配模式的起始位置
+    > > * input 是要查找的字符串
+    >    >
     2. test()
-    >   > * 接收一个字符串参数，如果输入的字符串与模式匹配则返回true,否则返回false
-    >   > * 只是测试模式是否匹配
+    >   >
+    > > * 接收一个字符串参数，如果输入的字符串与模式匹配则返回true,否则返回false
+    > > * 只是测试模式是否匹配
 
 ## 5.3 原始值包装类型
+
 > 引用类型和原始值包装类型的区别在于对象的生命周期：
 >
 > 通过 new 实例化引用类型得到的实例会在离开作用域时被销毁。
@@ -156,75 +168,89 @@
 1. Boolean
     > 理解原始布尔值和 Boolean 对象之间的区别非常重要，但是强烈建议不要使用后者
     > new Boolean(false) 类型为 object,
+    >
     > ```
     > let falseObject = new Boolean(false);
     > let result = falseObject && true;
     > console.log(result); // true
     >```
+    >
 2. Number
     > 创建： 构造函数创建
     >
     > 继承的方法： valueOf() toString(), toLocaleString() 格式化千分位符
     >
     > 数值格式化为字符串的方法
+    > >
     > > * toFixed(): 四舍五入， 参数为保留的小数点位数
     > > * toExponential(): 返回科学记数法，参数为结果中小数的位数
     > > * toPrecision(): 根据情况返回最合理的输出，参数表示结果中数字的总位数
     >
     > isInteger(): 用于辨别一个数值是否存为整数
-    > 
-    > isSafeInteger(): Number.MIN_SAFE_INTEGER( -2 ^ 53 + 1 ) - Number.MAX_SAFE_INTEFER (2 ^ 53 - 1)   
+    >
+    > isSafeInteger(): Number.MIN_SAFE_INTEGER( -2 ^ 53 + 1 ) - Number.MAX_SAFE_INTEFER (2 ^ 53 - 1)
 
 3. String
     > 创建
-    > 
+    >
     > 继承的方法： valueOf() toLocaleString() toString
     >
     > length 属性
     > 解析和操作字符串的方法
+    >
     > * charAt(): 返回给定索引位置的字符
     > * charCodeAt():  返回指定码元的字符编码
-    > * fromCharCode(): 
+    > * fromCharCode():
 
 4. 字符串操作方法（String）
-    
+
     1. 拼接一个或者多个字符串 (不改变原字符串)
         > concat()
-        > 
+        >
         > 可以接收任意多个参数，因此可以一次性拼接多个字符串
-        > 
+        >
         > 得到的是一个新字符串，不改变原字符串
         >
         > 更常用使用 + 号进行拼接
 
     2. 从字符串提取子字符串（不改变原字符串）
+        >
         > * slice()
-        >   > 第一个参数都是表示子字符串的起始位置 <br>
-        >   > 第二个参数是提取结束的位置（即该位置前的字符会被提取出来）<br>
-        >   > 参数为负数的时候，会将所有的负数参数都加上字符串长度来计算
+        >
+        > > 第一个参数都是表示子字符串的起始位置 <br>
+        > > 第二个参数是提取结束的位置（即该位置前的字符会被提取出来）<br>
+        > > 参数为负数的时候，会将所有的负数参数都加上字符串长度来计算
+        >
         > * substr() ： 已弃用
-        >   > 第一个参数都是表示子字符串的起始位置 <br>
-        >   > 第二个参数表示返回的子字符串数量 <br>
-        >   > 参数为负数时，第一个参数当成字符串长度加上该负数，第二参数转换为 0
+        >
+        > > 第一个参数都是表示子字符串的起始位置 <br>
+        > > 第二个参数表示返回的子字符串数量 <br>
+        > > 参数为负数时，第一个参数当成字符串长度加上该负数，第二参数转换为 0
+        >
         > * substring()
-        >   > 第一个参数都是表示子字符串的起始位置 <br>
-        >   > 第二个参数是提取结束的位置（即该位置前的字符会被提取出来） <br>
-        >   > 会将所有负数参数转换为0， 然后，该方法会将较小的参数作为起点
+        >
+        > > 第一个参数都是表示子字符串的起始位置 <br>
+        > > 第二个参数是提取结束的位置（即该位置前的字符会被提取出来） <br>
+        > > 会将所有负数参数转换为0， 然后，该方法会将较小的参数作为起点
         >
         > 3 个方法省略第二个参数表示提取到字符串末尾
     3. 字符串位置方法：
+        >
         > * indexOf(searchString, position): 从前向后
         > * lastIndexOf(searchString, position)： 从后向前
+        >
     4. 字符串包含方法
+        >
         > * startsWith(): 检查开始于索引 0 的匹配项, 第二参数表示开始检索的位置
         > * endsWith()： 检查开始于所以 string.length-sunbstring.length，, 第二参数可以理解为原始字符串就是这么长。
         > * includes()： 第二参数表示开始检索的位置，
+        >
     5. trim() : 会创建一个副本，删除前后所有的空格。trimLeft() trimRight()
     6. repeat(): 接收一个整数参数， 表示要将字符串重复多少次
     5. padStart() 和 padEnd()：填充字符串，第一个参数是长度，第二个参数是可选的填充字符串默认是空格
     8. 字符串的迭代与解构
         > 字符串原型上暴露一个@@iterator 方法，表示可以迭代字符串的每个字符。
-            
+
                 let message = "abcdef";
                 for (const c of message) {
                 console.log(c)
@@ -233,14 +259,16 @@
                 //...
             }
         > 解构操作符
-    
+
             let message = "abcdef";
             conole.log([...message]) //[a,b,c,d,e,f]
     9. 字符串大小写转换
+        >
         > * toLowerCase()
         > * toUpperCase()
         > * toLocaleLowerCase()
         > * toLocaleUpperCase()
+        >
     10. 字符串模式的匹配方法
         > match() <br>
         > 接收一个参数，可以是正则表达式字符串，也可以是一个 RegExp 对象<br>
@@ -254,28 +282,36 @@
         > 第一个参数是字符串或 RegExp 对象， 第二个参数可以是一个字符串或者函数<br>
         > 匹配所有第一个参数必须为正则表达式并且带全局标记
         > 第二个参数是字符串的情况，有几个特殊的字符序列
-        >    > * $&: 匹配整个模式的子字符串
-        >    > * $': 匹配的子字符串之前的字符串
-        >    > * $`: 匹配的子字符串之后的字符串
-        >    > * $n: 匹配第 n 个捕获组的字符串，其中 n 是 0~9
-        >    > * $nn: 匹配第 nn 个捕获组字符串，其中 nn 是 01~99
+        >    >
+        > > * $&: 匹配整个模式的子字符串
+        > > * $': 匹配的子字符串之前的字符串
+        > > * $`: 匹配的子字符串之后的字符串
+        > > * $n: 匹配第 n 个捕获组的字符串，其中 n 是 0~9
+        > > * $nn: 匹配第 nn 个捕获组字符串，其中 nn 是 01~99
 
-        > split():<br> 
+        > split():<br>
         > 根据传入的分隔符将字符串拆分成数组<br>
         > 分隔符可以使字符串，也可以是 RegExp 对象
     11. localeCompare() 比较字符串
+
 ## 5.4 单体内置对象
+
 1. Global
     > 在全局作用域中定义的变量和函数都会变成 Global 的属性和方法
+    >
     > * URI 编码方法: 用于编码统一资源符（URI）
-    >   > encodeURI(): 不会编码属于 URI 组件的特殊字符，比如冒号斜杠问号井号 <br> 
-    >   > endodeURIComponent(): 会编码他发现的所有非标准字符串 <br>
-    >   > decodeURI()   <br>
-    >   > decodeURIComponent() <br>
+    >
+    > > encodeURI(): 不会编码属于 URI 组件的特殊字符，比如冒号斜杠问号井号 <br>
+    > > endodeURIComponent(): 会编码他发现的所有非标准字符串 <br>
+    > > decodeURI()   <br>
+    > > decodeURIComponent() <br>
+    >
     > * eval()
-    >   > 一个完整的ECMA解释器，接收一个参数即要执行的 ECMAScript 字符串    
+    >
+    > > 一个完整的ECMA解释器，接收一个参数即要执行的 ECMAScript 字符串
 
     >Global 对象属性
+    > >
     > > * undefined
     > > * NaN
     > > * Infinity
@@ -298,24 +334,29 @@
     > > * URIError
 
     > window 对象
-    >   > widow 对象实现为 Global 对象的代理
-    >   > 因此所有全局作用域中的声明和函数都变成 window 的属性
+    > > widow 对象实现为 Global 对象的代理
+    > > 因此所有全局作用域中的声明和函数都变成 window 的属性
 
 2. Math()
+
 > Math 对象属性
 >
 > min() 和 max() 方法
+>
 >   ```
 >    let min = Math.min(3, 54, 32, 16)
 >    let max = Math.max(3, 54, 32, 16)
 > ```
+>
 > 舍入方法
+> >
 > > * Math.celi(): 向上舍入为最接近的整数
 > > * Math.floor(): 向下舍入最为接近的整数
 > > * Math.round(): 四舍五入整数
 > > * Math.fround(): 返回最接近的单精度（32位）浮点值表示
 >
 > random(): 0 - 1的随机数，不包含1
+>
 > * Math.abs(x): 绝对值
 > * Math.exp(x)：Math.E x 次幂
 > * Math.expm1(x)： Math.exp(x) - 1
@@ -338,16 +379,22 @@
 > * Math.cos(x): x 的余弦
 > * Math.sin(x): x 的正弦
 > * Math.tan(x): x 的正切
+>
 **********************
+
 # 6. 集合引用类型
+
 * 对象
 * 数组与定型数组（typed Array）
 * Map，WeakMap，Set，WeakSet 类型
 
 ## 6.1 Object
+
 1. 创建方式
+    >
     > * new 操作符 + Object 构造函数
     > * 对象字面量表示法
+    >
     ```javascript
     let person = new Object()
     person.name = "zhangsan"
@@ -357,44 +404,138 @@
         age: 18
     }
     ```
+
 ## 6.2 Array
+
 1. 创建 Array 对象
+>
 > * 使用构造函数创建
+>
 ```js
 let array = new Array(3)//创建长度为 3 的数组
 let array = new Array("red")//["red"]
 ```
+>
 > * 数组字面量
+>
 ```js
 let array = []
 ```
+
 2. Array.from()
+>
 > * 第一个参数为类数组对象即任何可迭代的结构,或者有一个length属性和可索引元素的结构
 > * 第二个参数为可选的映射函数参数，第三个参数为可选的指定映射函数中 this 的值
 > * 用途
+> >
 > > 1. 将字符串拆分为单字符数组
 > > 1. 将映射和集合转换为一个新数组
 > > 1. 对现有数组执行浅复制
 > > 1. 可以使用任何可迭代对象
 > > 1. arguements 对象可以被轻松的转换为数组
 > > 1. arguements 对象可以被轻松的转换为数组
+> >
 3. Array.of()： 把一组参数转换为数组
 4. 数组空位： undefined 占位
 5. 数组索引：
+>
 > * 通过修改 length 属性，可以从数组末尾删除或者添加元素
-> * 通过修改 length 属性，可以从数组末尾删除或者添加元素
+
 6. 检测数组
+>
 > * instanceof 关键字
+>
 > ```js
-> if (value instance Array) {}
+> if (value instanceof Array) {}
 >```
+>
 > * Array.isArray()
+>
 7. 迭代器方法
-> * keys()
-> * values()
-> * entries()
-        
+>
+> * keys(): 返回数组索引得迭代器
+>
+> * values(): 返回数组值的迭代器
+>
+> * entries(): 返回索引/值对的迭代器
 
+``` javascript
+const a = ["foo", "bar", "baz", "qux"]
+const aKeys = Array.from(a.keys());// [0,1,2,3]
+const aValues = Array.from(a.values());// ["foo", "bar", "baz", "qux"]
+const aEntries = Array.from(a.entries());// [[0, "foo"], [1, "bar"], [2, "baz"], [3, "qux"]]
+```
 
+8. 复制和填充
 
+> * fill(val, start, end):不包含 end 
+> * copyWithin(insertIndex, copyStratIndex, copyEndIndex): 会按照制定范围浅复制数组中的部分内容
+
+9. 转换方法（数组转换为字符串）
+
+* toLocaleString()
+* toString()
+* valueOf(): 不会转换为字符串
+* join()
+
+```
+* toLocaleString 与 toString 和 valueOf 的唯一区别就是，为了得到最终的字符串，会调用数组每个值的 toLocaleString() 方法而不是 toString() 方法
+```
+
+10. 栈方法：后进先出（LIFO）
+* push(): 返回数组最新长度
++ pop()： 返回被删除的元素
+
+11. 队列方法: 先进先出（FIFO）
+* shift(): 删除数组第一项，返回被删除的元素
+* push():
+* unshift(): 在数组开头添加任意多个值，返回新数组的长度
+
+12. 排序方法
+* reverse(): 将数组元素反向排列, 改变原数组
+* sort(): 
+    > 按照升序重新排列数组
+    >
+    > 数值会按照这些数值的字符串形式重新排序
+    >
+    > 可以接收一个比较函数
+
+    ```js
+    let sortedVal = values.sort((a, b) => a - b)
+    ```
+13. 操作方法
+* concat()
+    > 打平数组参数：Symbol.isConactSpreadable: 设置为 true 就会打平数组参数, false 不会
+    ```js
+    let colors = ["red", "green", "blue"];
+    let newColoes = ["black", "brown"];
+    let moreNewColors = {
+        [Symbol.isConcatSpreadable]: true,
+        length: 2,
+        0: "pink",
+        1: "cyan"
+    }
+    newColoes[Symbol.isConcatSpreadable] = false;
+
+    let colors1 = colors.concat(newColoes); //[["red", "green", "blue", ["black", "brown", [Symbol.isConcatSpreadable]: false]]
+    let colors2 = colors.concat(moreNewColors); //[ 'red', 'green', 'blue', 'pink', 'cyan' ]
+    ```
+
+* slice(): 截取数组， 同字符串的方法
+* splice():  主要目的是向数组中插入元素。
+    >1. 删除:  2 个参数，第一个参数为删除元素的起始位置， 第二发个参数为删除的个数
+    >2. 插入： 3 个参数，第一个为插入的开始位置，第二个参数为 0，第三个参数为要插入的元素。第三个元素之后可以传更多参数代表要插入的元素
+    >3. 替换：3 个参数，第一个为插入的开始位置，第二个参数为删除元素的个数，第三个及以上参数代表替换的元素
+
+14. 搜索和位置方法
+* 严格相等
+    > 1. indexOf()
+    > 2. lastIndexOf()
+    > 3. includes()： true 或者 false
+    >
+    >
+    > * 在比较第一个参数和数组每一项时，都必须是全等（===）
+* 断言相等
+    > 1. find():
+    > 2. findIndex()
 
