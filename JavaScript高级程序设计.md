@@ -547,4 +547,22 @@ const aEntries = Array.from(a.entries());// [[0, "foo"], [1, "bar"], [2, "baz"],
 * map(): 返回每次调用函数后得到的结果组成的数组
 * forEach():
 
+16. 归并方法
+* reduce()
+* reduceRight()
+```js
+const vals = [1, 2, 3, 4, 5];
+let result = vals.reduce( (pre, cur, curIndex, array) => pre + cur)
+console.log(result) //15
+```
+6.3 定型数组
+ 
+ 。。。 不懂，看都看不懂。。。
 
+ 6.4 Map
+
+ 6.5 WeakMap
+
+ 6.6 Set
+
+ 6.7 WeakSet
