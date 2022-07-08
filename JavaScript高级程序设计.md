@@ -559,10 +559,94 @@ console.log(result) //15
  
  。。。 不懂，看都看不懂。。。
 
- 6.4 Map
+6.4 Map
+ ```
+  * 新的集合类型，为 JavaScript 语言带来了真正的键/值存储机制
+  * Map 可以使用任何 JavaScript 数据类型作为 key
+```
+1. 基本 API 
+    
+    1.1  创建和初始化：new + Map 构造函数，给构造函数传入一个可迭代对象，需要包含键值对数组
+    ```
+    const m1 = new Map([
+        ["key1", "val1"],
+        ["key2", "val2"],
+    ])
+    ``` 
+    1.2 set(): 添加键值对
+
+    1.3 has(): 查询，返回布尔类型
+
+    1.4 get(): 查询，返回 key 对应的 values
+
+    1.5 size 属性：获取键值对的数量
+
+    1.6 delete(): 删除值
+
+    1.7  clear()： 删除值
+
+2. 顺序和迭代
+
+    * Map 实例会维护键值对的插入顺序，因此可以根据插入顺序执行迭代操作
+
+    2.1 entries(): 获取Map 实例的迭代器
+        * 可以对映射实例使用扩展操作，把映射转换为数组
+        ```js
+        let m1 = new Map([["firstName", "Monica"]]);
+        m1.set("lastName", "Galler").set("age", 28);
+        let arr1 = [...m1]
+        //[ [ 'firstName', 'Monica' ], [ 'lastName', 'Galler' ], [ 'age', 28 ] ]
+
+        ```
+    2.2 keys(), values() 
+    
+        * 键和值在迭代遍历时是可以修改的，但映射内部的引用则无法修改。
+        * 作为键的字符串原始值是不能修改的
+        ```
+        let m1 = new Map([["lastName", "Galler"]]);
+        for (let key of m1.keys()) {
+            key = "familyName";
+            console.log(key); // familyName
+            console.log(m1.get("lastName")); //Galler
+            console.log(m1.get("familyName"));// undefined
+            }
+        ```
+3. 选择 Object 还是 Map
+    * 内存占用： 给定固定大小的内存，Map 大约比 Object 多存储 50% 的键值对
+    * 插入性能： 如果代码涉及大量插入操作的话，Map 性能更加
+    * 查找速度： 大型差别不大，如果是少量键值对， Object 查找速度更快
+    * 删除速度：Map 的 delete() 操作都被插入和查找块。如果涉及大量的删除操作的话使用 Map
+
+    * 使用 delete 删除对象属性的性能一直饱受诟病，因此出现了伪删除属性的操作，包括把属性值设置为 null或者undefined，很多情况这都是一种不适宜的操作.
+
 
  6.5 WeakMap
+   * WeakMap 中的 week 描述的是 JS 中的垃圾回收程序对待弱映射中键的方式
+   * WeakMap 中的键只能是 Object 或者继承自 Object 的类型
+1. 弱键
+2. 不可迭代键
+3. 在什么场景使用呢?
+    *   私有变量
+    * 保存 DOM 节点元数据 
 
- 6.6 Set
+ 6.6 Set（加强的 Map）
+ 1. 基本 API
+    * 创建：new 关键字+ Set 构造函数
+    * 创建的同时初始化：Set 构造函数传入一个可迭代对象
+        ```js   
+        new s = new Set(["val1", "val2", "val3"])
+        ```
+    * add()
+    * has()
+    * size 属性
+    * delete()
+    * clear()
+ 2. 顺序和迭代
+    * entries()
+    * keys()
+    * valyes()
+
+定义一个 Set 的使用函数库，实现并集交集差集等 P203
 
  6.7 WeakSet
+ 
