@@ -689,6 +689,40 @@ console.log(result) //15
 * 生成器对象可作为可迭代对象
 * 使用 yield 实现输入和输出
     * 第一调用 next() 传入的值不会被使用，因为第一次调用是为了开始执行生成器函数
-* 产生可迭代对象
+* 产生可迭代对象(语法糖)： 使用星号增强 yield 行为
+    ``` js
+    function* generatorFn() {
+        yield* [1,2,3,6,7]
+    }
+
+    function* generatorFnA() {
+        for (const a of [1,3,4,5,6,8]) {
+            yield a
+        }
+    }  
+    ```
+* 使用 yield* 实现递归算法（最有用的地方, 实现深度优先遍历）
+
+4. 生成器作为默认迭代器
+```js 
+class Foo {
+    constructor() {
+        this.values = [1, 2, 3, 4]
+    }
+
+    [Symbol.iterator]() {
+        yield* this.values
+    }
+}
+
+const f = new Foo();
+for (const x of f) {
+console.log(x);
+}
+```
+
+5. 提前终止生成器
+* return()
+* throw()
 
 
