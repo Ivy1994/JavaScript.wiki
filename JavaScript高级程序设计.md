@@ -652,6 +652,22 @@ console.log(result) //15
  
  *************************
  # 7 迭代器与生成器
+ 7.1 理解迭代
+ 
+ 循环是迭代的基础
+
+ 7.2 迭代器模式
+ * 迭代器模式是一种方案，即可以把 有些解构称为可迭代对象（iterable）
+ * iterable： 可迭代对象实现了正式的 iterable 接口，可以通过迭代器 iterator 消费
+ * iterable 不一定是集合对象，也可以是仅仅具有类似数组行为的其他数据结构
+ * iterator: 迭代器，是按需创建的一次性对象，每个迭代器都会关联一个可迭代对象
+ 1. 可迭代协议： 实现 Iterable 接口
+    * 必须暴露一个属性作为默认迭代器，并且该属性的键必须是 [Symbol.iterator]
+    * 默认迭代器必须引用一个工厂函数，调用这个函数必须返回一个新迭代
+
+
+~~ 工厂函数
+
 
  7.3 生成器
 
@@ -725,4 +741,25 @@ console.log(x);
 * return()
 * throw()
 
+# 8 对象，类与面向对象编程
 
+* 理解对象
+* 理解对象创建过程
+* 理解继承
+* 理解类
+
+8.1 理解对象
+1. 属性类型
+* 数据属性: 
+    * [[Configurable]]
+    * [[Enumerable]]
+    * [[Writable]]
+    * [[Value]]
+* 访问器属性
+    * [[Configurable]]
+    * [[Enumerable]]
+    * [[Get]]
+    * [[Set]]
+* 定义属性 Object.defineProperty(obj, propName, {})
+* 定义多个属性 Object.defineProperties(obj, propName, {})
+* 读取属性特性 Object.getOwnPropertyDescriptor()
