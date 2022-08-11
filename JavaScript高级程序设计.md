@@ -761,5 +761,30 @@ console.log(x);
     * [[Get]]
     * [[Set]]
 * 定义属性 Object.defineProperty(obj, propName, {})
-* 定义多个属性 Object.defineProperties(obj, propName, {})
+* 定义多个属性 Object.defineProperties(obj, {})
 * 读取属性特性 Object.getOwnPropertyDescriptor()
+* 合并对象： Object.assign({}, src)
+    * 浅复制
+    * 如果多个源对象拥有相同的属性,则使用最后一个复制的值
+    * 不支持回滚
+* 对象语法糖
+    * 属性值简写
+    * 可计算属性
+    ```JS
+    let person = {
+        [getUniqueKey(nameKey)]: 'Matt',
+        [getUniqueKey(ageKey)]: 27,
+        [getUniqueKey(jobKey)]: 'Software engineer'
+    };
+    ```
+* 对象解构
+    ```
+    const person = {
+        name: "Monica",
+        age: "24",
+        job: "chef"
+    }
+
+    let {name: personName = "Joe", age: personAge} = person
+    ```
+2. 创建对象
